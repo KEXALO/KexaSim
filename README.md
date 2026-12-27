@@ -1,3 +1,5 @@
+<img src="icon.png" width="112" alt="">
+
 # KexaSim
 
 Run and test Android apps on a Mac without an emulator: in a window, from test flows, or from any AI agent.
