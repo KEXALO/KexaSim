@@ -2,7 +2,7 @@
 
 Run and test Android apps on a Mac without an emulator: in a window, from test flows, or from any AI agent.
 
-> **Status:** the first download (0.1.0) is not published yet, so the install command below does not work today.
+> **Early version.** It is not signed by Apple yet; the install command below does not need that.
 
 - **For people:** open an APK in a phone window, up to four phones at once.
 - **For tests:** run flows written in YAML, in the Maestro style.
