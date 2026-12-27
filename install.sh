@@ -2,7 +2,7 @@
 # Installs KexaSim in your home folder, without sudo: downloads it, compares its checksum, runs its own installer.
 # https://github.com/KEXALO/KexaSim
 set -eu
-VERSION=0.2.0
+VERSION=0.2.1
 
 fail() { echo "KexaSim: $*" >&2; exit 1; }
 

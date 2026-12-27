@@ -1,6 +1,8 @@
-# KexaSim 0.2.0
+# KexaSim 0.2.1
 
-New: KexaSim is a Mac app with its own icon, in a disk image. Its first window installs it and connects the AI tools on your
+New in 0.2.1: KexaSim is signed and checked by Apple, so it opens without a trip to System Settings.
+
+New in 0.2.0: KexaSim is a Mac app with its own icon, in a disk image. Its first window installs it and connects the AI tools on your
 Mac; `kexasim connect` does the same in Terminal.
 
 A newer engine, based on apksim 0.108.0: Back works as on Android 16, background timers and alarms keep better time,
@@ -28,5 +30,4 @@ Apps reach the internet only when you switch it on.
 - No automatic hyphenation for Latvian, Armenian, Russian, Swedish and Hungarian text.
 - Tools that read other windows cannot read the KexaSim window; VoiceOver is not tested.
 - Tested on macOS 27 only so far; built for 14.4 and later.
-- Not signed or notarized by Apple.
 - Intel Macs, Windows and Linux are not supported.

@@ -20,7 +20,7 @@ curl -fsSL https://raw.githubusercontent.com/KEXALO/KexaSim/main/install.sh | sh
 
 It downloads KexaSim, compares its checksum, and installs it in your home folder, without `sudo`. [Read the script](install.sh) first if you like. Run it again to update. `kexasim uninstall` removes it.
 
-Prefer an app? Download the `.dmg` from [Releases](https://github.com/KEXALO/KexaSim/releases/latest), drag KexaSim to Applications and open it. Its first window installs the commands and connects your AI tools. KexaSim is not signed by Apple yet, so macOS stops the first start: open System Settings > Privacy & Security and choose **Open Anyway**. The command above does not have this step.
+Prefer an app? Download the `.dmg` from [Releases](https://github.com/KEXALO/KexaSim/releases/latest), drag KexaSim to Applications and open it. Its first window installs the commands and connects your AI tools. It is signed and checked by Apple.
 
 ## Use
 
