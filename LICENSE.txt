@@ -1,0 +1,14 @@
+KexaSim 0.1.0
+Copyright 2026 KEXALO. All rights reserved.
+
+The parts of KexaSim made by KEXALO are owned by KEXALO. You may use them free of charge, for any purpose,
+including at work. You may keep copies for your own use. You may not sell them, and you may not publish or
+distribute them again, changed or unchanged, without written permission from KEXALO.
+
+They are provided "as is", without warranty of any kind. To the extent the law allows, KEXALO is not liable for
+any damage from their use.
+
+KexaSim includes software, fonts and data made by others. Each keeps its own licence, listed in the licenses
+folder and in engine/THIRD-PARTY-NOTICES.md. Nothing above limits any right those licences give you, including
+to copy, change and redistribute those parts, and where one of those licences differs from this text, it governs
+its part.
