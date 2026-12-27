@@ -31,7 +31,9 @@ A flow is a YAML file of steps, in the Maestro style:
 A step KexaSim cannot do fails with its name.
 
 ## AI agents (MCP)
-Add to your agent's MCP settings, with full paths:
+`kexasim connect` lists the AI tools on this Mac. `kexasim connect all --apps ~/my-apks` connects them, or name some, like
+`kexasim connect claude codex --apps ~/my-apks`; `--remove` undoes it. The window does the same: KexaSim menu, Connect Your AI.
+Restart the AI tool afterwards. For any other one, add to your agent's MCP settings, with full paths:
 
     {"mcpServers": {"kexasim": {"command": "/Users/YOU/.local/bin/kexasim",
                                 "args": ["mcp", "--apps", "/Users/YOU/my-apks"]}}}

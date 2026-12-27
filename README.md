@@ -4,8 +4,6 @@
 
 Run and test Android apps on a Mac without an emulator: in a window, from test flows, or from any AI agent.
 
-> **Early version.** It is not signed by Apple yet; the install command below does not need that.
-
 - **For people:** open an APK in a phone window, up to four phones at once.
 - **For tests:** run flows written in YAML, in the Maestro style.
 - **For AI agents:** an MCP server that opens apps, taps, types, reads the screen, and shows the app's logs and API calls.
@@ -21,6 +19,8 @@ curl -fsSL https://raw.githubusercontent.com/KEXALO/KexaSim/main/install.sh | sh
 ```
 
 It downloads KexaSim, compares its checksum, and installs it in your home folder, without `sudo`. [Read the script](install.sh) first if you like. Run it again to update. `kexasim uninstall` removes it.
+
+Prefer an app? Download the `.dmg` from [Releases](https://github.com/KEXALO/KexaSim/releases/latest), drag KexaSim to Applications and open it. Its first window installs the commands and connects your AI tools. KexaSim is not signed by Apple yet, so macOS stops the first start: open System Settings > Privacy & Security and choose **Open Anyway**. The command above does not have this step.
 
 ## Use
 
@@ -39,11 +39,11 @@ Give your agent this repository's link and say "install KexaSim and test my app"
 Or connect it yourself. The folder after `--apps` holds the APKs the agent may open, in subfolders too:
 
 ```sh
-claude mcp add --scope user kexasim -- ~/.local/bin/kexasim mcp --apps ~/my-apks    # Claude Code
-codex mcp add kexasim -- ~/.local/bin/kexasim mcp --apps ~/my-apks                  # Codex
+kexasim connect                          # the AI tools found on this Mac
+kexasim connect all --apps ~/my-apks     # connect them
 ```
 
-Any other agent that supports MCP:
+It knows Claude Code, Codex, the Claude desktop app, Cursor, VS Code, Windsurf, Gemini CLI and OpenCode. Any other agent that supports MCP:
 
 ```json
 {"mcpServers": {"kexasim": {"command": "/Users/YOU/.local/bin/kexasim", "args": ["mcp", "--apps", "/Users/YOU/my-apks"]}}}

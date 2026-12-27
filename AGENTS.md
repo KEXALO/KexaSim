@@ -26,10 +26,10 @@ reason. Then check it; every line should say OK, and a PROBLEM line says what to
 
 **As MCP tools (`act`, `test`, `logs`).** Faster for many steps. Your user usually has to restart the agent after this:
 
-    claude mcp add --scope user kexasim -- ~/.local/bin/kexasim mcp --apps /abs/folder-with-apks
-    codex mcp add kexasim -- ~/.local/bin/kexasim mcp --apps /abs/folder-with-apks
+    ~/.local/bin/kexasim connect                                        # lists the AI tools it knows on this Mac
+    ~/.local/bin/kexasim connect claude --apps /abs/folder-with-apks    # or codex, cursor, vscode, gemini, ..., all
 
-For another agent, add the command `/Users/NAME/.local/bin/kexasim` with the arguments `mcp --apps /abs/folder-with-apks`
+Connect only the tool you run in, unless your user wants more. For another agent, add the command `/Users/NAME/.local/bin/kexasim` with the arguments `mcp --apps /abs/folder-with-apks`
 to its MCP settings.
 
 **To show the app to your user:** `~/.local/bin/kexasim open /abs/app.apk` opens a window.

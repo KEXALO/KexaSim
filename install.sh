@@ -2,7 +2,7 @@
 # Installs KexaSim in your home folder, without sudo: downloads it, compares its checksum, runs its own installer.
 # https://github.com/KEXALO/KexaSim
 set -eu
-VERSION=0.1.0
+VERSION=0.2.0
 
 fail() { echo "KexaSim: $*" >&2; exit 1; }
 
@@ -43,6 +43,7 @@ main() {
     *":$HOME/.local/bin:"*) ;;
     *) echo "To type just kexasim, add this line to ~/.zshrc:  export PATH=\"\$HOME/.local/bin:\$PATH\"" ;;
   esac
+  echo "To connect your AI tools: ~/.local/bin/kexasim connect all --apps FOLDER_WITH_YOUR_APKS"
   echo "Guide: https://github.com/KEXALO/KexaSim/blob/main/GUIDE.md"
 }
 
