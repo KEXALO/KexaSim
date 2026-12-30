@@ -92,7 +92,7 @@ It is made for Kotlin, Java, Flutter, React Native and Expo apps. Open only apps
 
 ## Install
 
-Allow 1.5 GB free during installation. The installed files take about 570 MiB and the startup cache adds about 93 MiB. The disk image is about 313 MB and the ZIP is about 338 MB. You do not need the Android SDK, Xcode, Java or Python.
+Allow 1.5 GB free during installation. The installed files take about 570 MiB and the startup cache adds about 93 MiB. The disk image is about 311 MB and the ZIP is about 338 MB. You do not need the Android SDK, Xcode, Java or Python.
 
 The command above downloads KexaSim, compares its checksum, and installs it in your home folder, without `sudo`. [Read the script](install.sh) first if you like. If your shell does not find `kexasim`, the last lines of the install say what to add to `~/.zshrc`. If the download breaks off, run the command again: it goes on where it stopped. `kexasim update` installs newer versions. `kexasim uninstall` removes KexaSim: it shows what goes, asks first, and keeps your data unless you choose otherwise.
 
