@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.KEXALO/kexasim",
+  "title": "KexaSim",
+  "description": "Run and test Android apps (APK) on a Mac without an emulator. Free. Needs KexaSim installed.",
+  "version": "0.2.1",
+  "websiteUrl": "https://kexalo.com/products/kexasim",
+  "repository": {
+    "url": "https://github.com/KEXALO/KexaSim",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "mcpb",
+      "identifier": "https://github.com/KEXALO/KexaSim/releases/download/v0.2.1/kexasim-0.2.1.mcpb",
+      "version": "0.2.1",
+      "fileSha256": "67254fbe68466c71c31ebba61b2ea74cbbfab7129c478ed41a2de00dfc626852",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

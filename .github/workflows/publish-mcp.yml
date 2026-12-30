@@ -1,0 +1,47 @@
+# Publishes mcpb/server.json to the official MCP Registry. Starts only by hand, from main.
+# The registry accepts GitHub's own proof that this is the KEXALO repository, so no token is stored.
+name: Publish to the MCP Registry
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency: publish-mcp
+
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read # to read server.json
+      id-token: write # to prove to the registry that this is KEXALO's repository
+    defaults:
+      run:
+        working-directory: mcpb
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Check that the released file is the one in server.json
+        run: |
+          set -euo pipefail
+          curl -fsSL -o "$RUNNER_TEMP/package.mcpb" "$(jq -er '.packages[0].identifier' server.json)"
+          echo "$(jq -er '.packages[0].fileSha256' server.json)  $RUNNER_TEMP/package.mcpb" | sha256sum --check --strict
+
+      - name: Get mcp-publisher 1.8.63
+        run: |
+          set -euo pipefail
+          file="$RUNNER_TEMP/mcp-publisher.tar.gz"
+          curl -fsSL -o "$file" https://github.com/modelcontextprotocol/registry/releases/download/v1.8.63/mcp-publisher_linux_amd64.tar.gz
+          echo "f941fe70294f400d98705b584c889d68172409eca22b392cc1e0a59eaf2ae043  $file" | sha256sum --check --strict
+          tar -xzf "$file" -C "$RUNNER_TEMP" mcp-publisher
+
+      - name: Publish
+        run: |
+          set -euo pipefail
+          "$RUNNER_TEMP/mcp-publisher" validate
+          "$RUNNER_TEMP/mcp-publisher" login github-oidc
+          "$RUNNER_TEMP/mcp-publisher" publish
