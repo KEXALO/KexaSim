@@ -6,7 +6,7 @@ KexaSim is a free Mac app that opens an Android app (an APK file) in seconds, so
 
 ![An APK opens in a phone window on a Mac and is used by hand, then a recorded test replays on three phones at once](media/demo.gif)
 
-<sub>Our own demo app with made-up data. KexaSim 0.2.1 on an M5 MacBook, at real speed.</sub>
+<sub>Our own demo app with made-up data. KexaSim 0.3.0 on an M1 MacBook Pro, at real speed, with one cut.</sub>
 
 **Install** (Apple Silicon, macOS 14.4 or later):
 
