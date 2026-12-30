@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Guide
+    url: https://github.com/KEXALO/KexaSim/blob/main/GUIDE.md
+    about: The window, test flows, AI agents and the internet switch

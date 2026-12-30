@@ -1,0 +1,63 @@
+name: This app does not run
+description: An Android app does not open, crashes, or looks or works differently from a phone
+title: "App: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        KexaSim runs many apps, not all. Please look at [what does not work yet](https://github.com/KEXALO/KexaSim/blob/main/RELEASE_NOTES.md#does-not-work-yet) first.
+        Issues are public. Please do not attach private apps, data, passwords or keys.
+  - type: input
+    id: app
+    attributes:
+      label: Which app?
+      description: Its name and version, with a link if anyone may download it. For a private app, write "private".
+    validations: {required: true}
+  - type: dropdown
+    id: framework
+    attributes:
+      label: What is it made with?
+      options: [Kotlin or Java with Views, Jetpack Compose, Flutter, React Native, Expo, A game engine, Other, I do not know]
+    validations: {required: true}
+  - type: dropdown
+    id: build
+    attributes:
+      label: Which build?
+      options: [Release, Debug, I do not know]
+    validations: {required: true}
+  - type: dropdown
+    id: result
+    attributes:
+      label: What happens?
+      options: [It does not open, It opens and then crashes, The screen stays blank, It looks wrong, A feature does not work]
+    validations: {required: true}
+  - type: textarea
+    id: details
+    attributes:
+      label: Steps and message
+      description: What you did, and the whole message if there is one.
+    validations: {required: true}
+  - type: dropdown
+    id: elsewhere
+    attributes:
+      label: Does the same APK work on a phone or an emulator?
+      options: ["Yes", "No", I did not try]
+    validations: {required: true}
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `kexasim doctor`
+      render: text
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: KexaSim version, Mac and macOS version
+      placeholder: 0.2.1, MacBook Air M2, macOS 15.6
+    validations: {required: true}
+  - type: checkboxes
+    id: small
+    attributes:
+      label: Can you help us repeat it?
+      options:
+        - label: I can share a small app without private data that shows the problem.
