@@ -1,0 +1,48 @@
+name: Something in KexaSim does not work
+description: The window, a command, a test flow, the AI connection or the installer
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Please do not attach private apps, data, passwords or keys.
+  - type: textarea
+    id: steps
+    attributes:
+      label: What did you do?
+      description: The command or the steps, one per line. For a test flow, paste the part that fails.
+    validations: {required: true}
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+    validations: {required: true}
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Paste the whole message.
+    validations: {required: true}
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of `kexasim doctor`
+      render: text
+    validations: {required: true}
+  - type: input
+    id: version
+    attributes:
+      label: KexaSim version
+      description: The first line of `kexasim --help`
+      placeholder: "0.2.1"
+    validations: {required: true}
+  - type: input
+    id: mac
+    attributes:
+      label: Mac and macOS version
+      placeholder: MacBook Air M2, 16 GB, macOS 15.6
+    validations: {required: true}
+  - type: input
+    id: agent
+    attributes:
+      label: AI tool, if you used one
+      placeholder: Claude Code, Codex, Cursor
