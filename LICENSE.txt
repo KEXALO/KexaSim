@@ -1,4 +1,4 @@
-KexaSim 0.2.1
+KexaSim 0.3.0
 Copyright 2026 KEXALO. All rights reserved.
 
 The parts of KexaSim made by KEXALO are owned by KEXALO. You may use them free of charge, for any purpose,

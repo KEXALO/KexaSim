@@ -2,7 +2,7 @@
 # Installs KexaSim in your home folder, without sudo: downloads it, compares its checksum, runs its own installer.
 # https://github.com/KEXALO/KexaSim
 set -eu
-VERSION=0.2.1
+VERSION=0.3.0
 
 fail() { echo "KexaSim: $*" >&2; exit 1; }
 
@@ -27,14 +27,35 @@ main() {
     fail "download_failed: is this Mac online?"
   [ "$code" != 404 ] || fail "not_published: there is no download of version $VERSION yet. See https://github.com/KEXALO/KexaSim"
   [ "$code" = 200 ] || fail "download_failed: the server answered $code."
-  echo "Downloading KexaSim $VERSION (about 350 MB)..."
-  /usr/bin/curl -fL --retry 3 --progress-bar -o "$folder/$name" "$from/$name" || fail "download_failed: try again."
+  echo "Downloading KexaSim $VERSION (about 338 MB)..."
   want=$(/usr/bin/awk '{print $1; exit}' "$folder/sum")
-  have=$(/usr/bin/shasum -a 256 "$folder/$name" | /usr/bin/awk '{print $1}')
-  [ "$want" = "$have" ] || fail "wrong_checksum: the download is not the published file. Nothing was installed."
+  # What arrived is kept, under the name of its checksum, so a slow line needs no luck: the next try goes on from there.
+  kept="$HOME/Library/Caches/kexasim-install"
+  file="$kept/$want.zip"
+  /bin/mkdir -p "$kept"
+  size() { /usr/bin/stat -f %z "$file" 2>/dev/null || echo 0; }
+  matches() { [ "$(/usr/bin/shasum -a 256 "$file" 2>/dev/null | /usr/bin/awk '{print $1}')" = "$want" ]; }
+  idle=0
+  until matches; do
+    before=$(size)
+    if /usr/bin/curl -fL --connect-timeout 20 --speed-limit 200 --speed-time 45 --progress-bar -C - -o "$file" "$from/$name"; then
+      matches && break
+      /bin/rm -f "$file"
+      fail "wrong_checksum: the download is not the published file. Nothing was installed."
+    else
+      code=$?
+    fi
+    if [ "$(size)" -gt "$before" ]; then idle=0; else idle=$((idle + 1)); fi
+    # The server refuses to go on from here: 22 is its answer, 33 that it cannot. Start again.
+    if [ "$idle" -eq 2 ] && { [ "$code" -eq 22 ] || [ "$code" -eq 33 ]; }; then /bin/rm -f "$file"; fi
+    [ "$idle" -lt 4 ] || fail "download_failed: the connection stopped. Run the same command again: it goes on from where it was."
+    echo "The connection stopped. Going on from $(($(size) / 1000000)) MB..."
+    /bin/sleep $((idle * 2 + 1))
+  done
 
-  /usr/bin/ditto -x -k "$folder/$name" "$folder/new" || fail "unpack_failed: is the disk full?"
+  /usr/bin/ditto -x -k "$file" "$folder/new" || fail "unpack_failed: is the disk full?"
   "$folder/new/KexaSim-$VERSION/install" > "$folder/log" 2>&1 || { /bin/cat "$folder/log" >&2; fail "install_failed: see above."; }
+  /bin/rm -rf "$kept"
   "$HOME/.local/bin/kexasim" doctor || fail "installed, but not everything is ready: see the PROBLEM lines above."
 
   echo

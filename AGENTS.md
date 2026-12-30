@@ -7,7 +7,7 @@ This repository holds the installer and the guides, not the program's source. Th
 
 ## 1. Install
 
-Skip this if `~/.local/bin/kexasim doctor` works. Tell your user first: it downloads about 350 MB and writes only in
+Skip this if `~/.local/bin/kexasim doctor` works. Tell your user first: it downloads about 340 MB and writes only in
 their home folder, without `sudo`.
 
     curl -fsSL https://raw.githubusercontent.com/KEXALO/KexaSim/main/install.sh | sh
