@@ -1,0 +1,44 @@
+{
+  "manifest_version": "0.3",
+  "name": "kexasim",
+  "display_name": "KexaSim",
+  "version": "0.2.1",
+  "description": "Run and test Android apps (APK) on this Mac without an emulator. Needs KexaSim installed.",
+  "long_description": "Lets your AI open an Android app on this Mac, tap, type, read the screen, run test flows and read the app's log and API calls.\n\nThis package is a small connector. Install KexaSim first: https://kexalo.com/products/kexasim/download\n\nThe AI may open only the APKs in the folder you choose. Apps have no internet unless you allow it. Use made-up data: your AI can read what the app shows.",
+  "author": { "name": "KEXALO", "url": "https://kexalo.com" },
+  "homepage": "https://kexalo.com/products/kexasim",
+  "documentation": "https://github.com/KEXALO/KexaSim/blob/main/GUIDE.md",
+  "support": "https://github.com/KEXALO/KexaSim/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "binary",
+    "entry_point": "server/start.sh",
+    "mcp_config": {
+      "command": "/bin/sh",
+      "args": ["${__dirname}/server/start.sh", "${user_config.apps}", "${user_config.internet}"]
+    }
+  },
+  "tools": [
+    { "name": "act", "description": "Open an app, tap, type and read the screen" },
+    { "name": "test", "description": "Run saved test flows" },
+    { "name": "logs", "description": "Read the app's log and API calls" }
+  ],
+  "keywords": ["android", "apk", "testing", "mobile", "macos"],
+  "license": "SEE LICENSE IN LICENSE.txt",
+  "compatibility": { "platforms": ["darwin"] },
+  "user_config": {
+    "apps": {
+      "type": "directory",
+      "title": "Folder with your APKs",
+      "description": "The AI may open only the Android apps in this folder.",
+      "required": true
+    },
+    "internet": {
+      "type": "boolean",
+      "title": "Let the apps reach the internet",
+      "description": "Off by default.",
+      "default": false,
+      "required": false
+    }
+  }
+}
