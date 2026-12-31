@@ -12,7 +12,7 @@ New in 0.3.0:
 - **Uninstall.** `kexasim uninstall` now shows what it will remove and asks first. App data and backups are kept unless you choose to delete them. Setup has the same under Manage Installation. The old `--remove-devices` option also removed recordings, so it is retired and changes nothing.
 
 - **Faster startup and taps.** The installer prepares a startup cache in `~/Library/Caches/macdroid`.
-  Allow 1.5 GB free during installation. The installed files take about 570 MiB and the startup cache adds about 93 MiB. The disk image is about 310 MB and the ZIP is about 336 MB.
+  Allow 1.5 GB free during installation. The installed files take about 570 MiB and the startup cache adds about 93 MiB. The disk image is about 311 MB and the ZIP is about 338 MB.
 - **Updates.** KexaSim looks for a new version once a day and says so once. `kexasim update` or Check for Updates… installs it: a
   broken download goes on where it stopped, only files signed by KexaSim's owner are opened, and the old version comes back
   if the new one does not work. Nothing is ever installed by itself. `kexasim update --auto off` stops the looking.
@@ -20,6 +20,7 @@ New in 0.3.0:
   also in a new chat.
 - **Fixed: blank OpenGL views.** An app with two `GLSurfaceView`s, or that draws from two threads, stayed blank or got black pixels
   about every second time in 0.2.0 and 0.2.1.
+- **Fixed: the Mac keyboard.** Keys typed into a phone's text field did not arrive. Now they do, also delete, enter and the arrow keys.
 - Flutter debug apps no longer open a debugging service or show its address in logs. Version 0.2.1 did.
 - **One name.** The command is `kexasim`. `macdroid` still works. `kexasim connect` shows an AI tool that has both.
 
